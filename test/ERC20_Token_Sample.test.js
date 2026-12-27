@@ -78,7 +78,7 @@ describe("ERC20_Token_Sample", function () {
       const amount = ethers.parseUnits("1", 18);
       await expect(
         token.connect(alice).transfer(bob.address, amount)
-      ).to.be.reverted;
+      ).to.be.revert(ethers);
     });
 
     it("emits a Transfer event", async function () {
@@ -149,7 +149,7 @@ describe("ERC20_Token_Sample", function () {
         token
           .connect(alice)
           .transferFrom(deployer.address, bob.address, amount + 1n)
-      ).to.be.reverted;
+      ).to.be.revert(ethers);
     });
   });
 
@@ -200,7 +200,7 @@ describe("ERC20_Token_Sample", function () {
 
     it("reverts when caller has insufficient balance", async function () {
       const tooMuch = INITIAL_SUPPLY + 1n;
-      await expect(token.burnTokens(tooMuch)).to.be.reverted;
+      await expect(token.burnTokens(tooMuch)).to.be.revert(ethers);
     });
   });
 
@@ -208,9 +208,10 @@ describe("ERC20_Token_Sample", function () {
   // burnFrom (burn from approved account)
   // ---------------------------------------------------------------------------
   describe("burnFrom", function () {
-    const burnAmount = ethers.parseUnits("300", 18);
+    let burnAmount;
 
     beforeEach(async function () {
+      burnAmount = ethers.parseUnits("300", 18);
       await token.transfer(alice.address, ethers.parseUnits("1000", 18));
       await token.connect(alice).approve(bob.address, burnAmount);
     });
@@ -269,7 +270,7 @@ describe("ERC20_Token_Sample", function () {
     it("reverts when allowance is insufficient", async function () {
       await expect(
         token.connect(bob).burnFrom(alice.address, burnAmount + 1n)
-      ).to.be.reverted;
+      ).to.be.revert(ethers);
     });
   });
 

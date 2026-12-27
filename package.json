@@ -22,5 +22,8 @@
   "dependencies": {
     "@openzeppelin/contracts": "^5.0.0"
   },
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "zod": "^4.6.7"
+  }
 }
